@@ -11,7 +11,8 @@ import { clamp, drawdownScale, makeLabel, dec } from "../lib/risk.mjs";
 export const CONFIG = {
   minEdge: 0.07,        // modelProb - price must exceed 7 points
   maxSpread: 0.04,      // skip markets wider than 4 points
-  minLiquidityUsd: 500, // skip thin books (volume cap / slippage)
+  minLiquidityUsd: 1000, // skip thin books: the venue caps opening size by
+                         // recent volume, and thin books gap on exit
   kellyFraction: 0.25,  // quarter-Kelly
   nameCap: 0.03,        // max 3% equity per contract
   grossCap: 0.20,       // max 20% equity across contracts
